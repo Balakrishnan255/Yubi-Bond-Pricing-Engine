@@ -1,0 +1,23 @@
+# Test profile for fast H2 verification without Docker or live PostgreSQL credentials.
+# Production configuration in src/main/resources/application.yml remains strictly PostgreSQL-based.
+# Uses H2Dialect for H2 driver compatibility and initializes schema-h2.sql so Hibernate ddl-auto=validate runs cleanly.
+spring:
+  datasource:
+    url: jdbc:h2:mem:bondx_test_db;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false

@@ -1,6 +1,31 @@
 spring:
   application:
     name: bond-pricing-engine
+  datasource:
+    url: ${BONDX_DB_URL:jdbc:postgresql://localhost:5432/bondx_db}
+    username: ${BONDX_DB_USERNAME:postgres}
+    password: ${BONDX_DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: bondx-hikari-pool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 1800000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
   jackson:
     serialization:
       write-dates-as-timestamps: false

@@ -16,13 +16,17 @@ bond-pricing-engine/
 
 - Java JDK 21
 - Apache Maven (or the included Maven Wrapper `mvnw.cmd` / `./mvnw` inside `backend/`)
+- PostgreSQL 17 (required for live backend persistence; see [PostgreSQL & Flyway Migration Guide](docs/postgresql-and-migrations.md))
 - Node.js LTS & npm
 
 ## Running the Backend
 
-From the `backend/` directory:
+Automated tests run under the isolated `test` profile (H2 in-memory, no live PostgreSQL required). Running the application directly requires PostgreSQL credentials in PowerShell:
 
 ```powershell
+$env:BONDX_DB_URL = "jdbc:postgresql://localhost:5432/bondx_db"
+$env:BONDX_DB_USERNAME = "postgres"
+$env:BONDX_DB_PASSWORD = "<your-local-postgres-password>"
 cd backend
 .\mvnw.cmd clean test
 .\mvnw.cmd spring-boot:run
