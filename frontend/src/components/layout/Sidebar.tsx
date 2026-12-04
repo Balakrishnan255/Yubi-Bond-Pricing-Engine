@@ -1,24 +1,26 @@
 export type NavSectionId =
   | 'dashboard'
+  | 'bonds'
+  | 'market-data'
   | 'pricing'
-  | 'cashflows'
-  | 'curves'
-  | 'risk'
-  | 'batch';
+  | 'sensitivity'
+  | 'elasticity'
+  | 'batches';
 
 export interface NavItem {
   id: NavSectionId;
   label: string;
-  available: boolean;
+  code: string;
 }
 
-const NAV_ITEMS: NavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', available: true },
-  { id: 'pricing', label: 'Bond Pricing', available: false },
-  { id: 'cashflows', label: 'Cash Flows', available: false },
-  { id: 'curves', label: 'Market Curves', available: false },
-  { id: 'risk', label: 'Sensitivities', available: false },
-  { id: 'batch', label: 'Batch & Audit', available: false },
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'dashboard', label: 'Dashboard', code: '01' },
+  { id: 'bonds', label: 'Bond Catalog', code: '02' },
+  { id: 'market-data', label: 'Market Data', code: '03' },
+  { id: 'pricing', label: 'Bond Valuation', code: '04' },
+  { id: 'sensitivity', label: 'Yield Sensitivity', code: '05' },
+  { id: 'elasticity', label: 'Price Elasticity', code: '06' },
+  { id: 'batches', label: 'Batch Valuation', code: '07' },
 ];
 
 interface SidebarProps {
@@ -33,7 +35,7 @@ export function Sidebar({ activeSection, onSelectSection }: SidebarProps) {
         <span className="brand-mark">BX</span>
         <div>
           <div className="brand-title">BondX</div>
-          <div className="brand-subtitle">Pricing Engine</div>
+          <div className="brand-subtitle">Fixed-Income Engine</div>
         </div>
       </div>
 
@@ -45,10 +47,11 @@ export function Sidebar({ activeSection, onSelectSection }: SidebarProps) {
               key={item.id}
               type="button"
               className={`nav-item ${isActive ? 'nav-item-active' : ''}`}
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => onSelectSection(item.id)}
             >
               <span>{item.label}</span>
-              {!item.available && <span className="nav-badge">Planned</span>}
+              <span className="nav-code">{item.code}</span>
             </button>
           );
         })}
