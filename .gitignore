@@ -1,0 +1,31 @@
+# Compiled artifacts & build outputs
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+logs/
+
+# Frontend (for future phase)
+node_modules/
+dist/
