@@ -1,6 +1,6 @@
 spring:
   application:
-    name: bondx
+    name: bond-pricing-engine
   jackson:
     serialization:
       write-dates-as-timestamps: false
@@ -11,6 +11,10 @@ server:
     include-message: never
     include-binding-errors: never
     include-stacktrace: never
+
+bondx:
+  cors:
+    allowed-origins: http://localhost:5173
 
 logging:
   level:
