@@ -138,7 +138,7 @@ export function DashboardPage({
             <div className="kv-row">
               <dt>Configured API URL</dt>
               <dd>
-                <code>{appConfig.apiBaseUrl}</code>
+                <code>{appConfig.apiBaseUrl || 'Same-origin (/api)'}</code>
               </dd>
             </div>
             <div className="kv-row">

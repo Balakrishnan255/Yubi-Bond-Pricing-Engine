@@ -1,5 +1,6 @@
 import { AxiosError, AxiosHeaders, CanceledError } from 'axios';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { resolveApiBaseUrl } from '../config/env';
 import {
   ApiClientError,
   httpClient,
@@ -178,5 +179,13 @@ describe('apiClient & domain services', () => {
       expect.objectContaining({ executionMode: 'PARALLEL' }),
       expect.any(Object)
     );
+  });
+
+  it('resolves API base URL for both local dev and container same-origin mode', () => {
+    expect(resolveApiBaseUrl(undefined)).toBe('http://localhost:8080');
+    expect(resolveApiBaseUrl('http://localhost:8080/')).toBe('http://localhost:8080');
+    expect(resolveApiBaseUrl('/')).toBe('');
+    expect(resolveApiBaseUrl('')).toBe('');
+    expect(resolveApiBaseUrl('  ')).toBe('');
   });
 });

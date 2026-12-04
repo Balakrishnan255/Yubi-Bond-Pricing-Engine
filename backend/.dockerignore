@@ -1,0 +1,12 @@
+target/
+*.jar
+*.war
+*.log
+logs/
+.env
+.env.*
+*.local
+.git/
+.idea/
+.vscode/
+*.iml
