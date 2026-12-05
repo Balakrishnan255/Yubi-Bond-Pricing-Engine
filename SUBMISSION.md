@@ -4,7 +4,7 @@
 - **Candidate Name:** Balakrishnan R
 - **Institution & Roll Identifier:** College of Engineering Guindy, Anna University | 2023103706
 - **GitHub Repository Link:** https://github.com/Balakrishnan255/Yubi-Bond-Pricing-Engine
-- **Target Commit Hash:** `605a1709173cd0190932e7e0d56b0e63ce97d306` 
+- **Target Commit Hash:** `4db0b9a59b16e01406d00009ba8ea8807941218b` 
 
 ## 1. Problem Definition
 Institutional bond pricing requires deterministic decimal math, separate accrual and discounting rules, auditable cash-flow traces, analytical yield sensitivities, demand elasticity analysis, and bounded batch concurrency. Binary floats create rounding drift; naive parallel streams risk heap exhaustion and stalled DB pools.
